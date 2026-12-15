@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2511
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.structuralsteelfabrication.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2511")
+  (:iri-base "https://itonami.cloud/ns/structural-steel-fabrication#")
+
+  (class :structural-steel-fabrication/AssemblyIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:structural-steel-fabrication/DomainGovernedArtifact])
+    (:primary-key :structural-steel-fabrication/entityId)
+    (:required [:structural-steel-fabrication/entityId :structural-steel-fabrication/drawingReference :structural-steel-fabrication/materialGrade :structural-steel-fabrication/jurisdictionCode :structural-steel-fabrication/intakeTimestamp :structural-steel-fabrication/isRobotEligible])
+    (:invariant "A fabrication phase may only advance when all prerequisite phases are completed and no blocking conditions exist.")
+    (:meaning "governor"))
+
+  (class :structural-steel-fabrication/WeldProcedureQualification
+    (:extends [:kotoba/Resource])
+    (:implements [:structural-steel-fabrication/DomainGovernedArtifact])
+    (:primary-key :structural-steel-fabrication/entityId)
+    (:required [:structural-steel-fabrication/entityId :structural-steel-fabrication/procedureId :structural-steel-fabrication/weldingProcess :structural-steel-fabrication/qualificationTimestamp :structural-steel-fabrication/expiryDate :structural-steel-fabrication/isCurrentlyValid])
+    (:invariant "Advisory recommendations must not override governor decisions; they inform but never force phase transitions.")
+    (:meaning "advisor"))
+
+  (class :structural-steel-fabrication/NdeScreeningResult
+    (:extends [:kotoba/Resource])
+    (:implements [:structural-steel-fabrication/DomainGovernedArtifact])
+    (:primary-key :structural-steel-fabrication/entityId)
+    (:required [:structural-steel-fabrication/entityId :structural-steel-fabrication/inspectionMethod :structural-steel-fabrication/defectCount :structural-steel-fabrication/maxDefectSeverity :structural-steel-fabrication/screeningTimestamp :structural-steel-fabrication/isPassed])
+    (:invariant "A weld procedure qualification is valid only within its expiry window; expired qualifications must be re-qualified before use.")
+    (:meaning "constraint"))
+
+  (class :structural-steel-fabrication/RobotAssemblyDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:structural-steel-fabrication/DomainGovernedArtifact])
+    (:primary-key :structural-steel-fabrication/entityId)
+    (:required [:structural-steel-fabrication/entityId :structural-steel-fabrication/robotCellId :structural-steel-fabrication/weldProgramVersion :structural-steel-fabrication/dispatchTimestamp :structural-steel-fabrication/estimatedDurationMinutes :structural-steel-fabrication/isCompleted])
+    (:invariant "An assembly fails NDE screening if any defect exceeds the maximum allowable severity for the applicable code.")
+    (:meaning "constraint"))
+
+  (class :structural-steel-fabrication/FabricationCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:structural-steel-fabrication/DomainGovernedArtifact])
+    (:primary-key :structural-steel-fabrication/entityId)
+    (:required [:structural-steel-fabrication/entityId :structural-steel-fabrication/certificateNumber :structural-steel-fabrication/issuanceTimestamp :structural-steel-fabrication/totalWeldCount :structural-steel-fabrication/complianceScore :structural-steel-fabrication/isFinalized])
+    (:invariant "An assembly is eligible for robot dispatch only when it has a valid weld procedure qualification and is flagged robot-eligible.")
+    (:meaning "gate"))
+
+  (class :structural-steel-fabrication/FabricationPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:structural-steel-fabrication/DomainGovernedArtifact])
+    (:primary-key :structural-steel-fabrication/entityId)
+    (:required [:structural-steel-fabrication/entityId :structural-steel-fabrication/phaseName :structural-steel-fabrication/phaseOrder :structural-steel-fabrication/startedAt :structural-steel-fabrication/completedAt :structural-steel-fabrication/isBlocked])
+    (:invariant "Once a fabrication certificate is finalized, no further modifications to its properties or linked records are permitted.")
+    (:meaning "invariant"))
+
+  (relation :structural-steel-fabrication/assemblyHasIntake
+    (:from :structural-steel-fabrication/FabricationPhase)
+    (:to :structural-steel-fabrication/AssemblyIntake)
+    (:foreign-key :structural-steel-fabrication/entityId))
+
+  (relation :structural-steel-fabrication/intakeRequiresQualification
+    (:from :structural-steel-fabrication/AssemblyIntake)
+    (:to :structural-steel-fabrication/WeldProcedureQualification)
+    (:foreign-key :structural-steel-fabrication/entityId))
+
+  (relation :structural-steel-fabrication/intakeDispatchedToRobot
+    (:from :structural-steel-fabrication/AssemblyIntake)
+    (:to :structural-steel-fabrication/RobotAssemblyDispatch)
+    (:foreign-key :structural-steel-fabrication/entityId))
+
+  (relation :structural-steel-fabrication/intakeScreenedByNde
+    (:from :structural-steel-fabrication/AssemblyIntake)
+    (:to :structural-steel-fabrication/NdeScreeningResult)
+    (:foreign-key :structural-steel-fabrication/entityId))
+
+  (relation :structural-steel-fabrication/intakeCertifiedBy
+    (:from :structural-steel-fabrication/AssemblyIntake)
+    (:to :structural-steel-fabrication/FabricationCertificate)
+    (:foreign-key :structural-steel-fabrication/entityId))
+
+  (action :structural-steel-fabrication/register-assembly-intake
+    (:target :structural-steel-fabrication/AssemblyIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new assembly intake record from a received fabrication order, validating drawing references and jurisdiction codes."))
+
+  (action :structural-steel-fabrication/qualify-weld-procedure
+    (:target :structural-steel-fabrication/WeldProcedureQualification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new welding procedure qualification against jurisdictional rules, computing expiry and validity status."))
+
+  (action :structural-steel-fabrication/screen-nde-result
+    (:target :structural-steel-fabrication/NdeScreeningResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a non-destructive examination screening outcome, evaluating defect severity against acceptance criteria."))
+
+  (action :structural-steel-fabrication/dispatch-robot-assembly
+    (:target :structural-steel-fabrication/RobotAssemblyDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a robotic welding cell to a qualified assembly, verifying procedure validity and cell availability."))
+
+  (action :structural-steel-fabrication/issue-fabrication-certificate
+    (:target :structural-steel-fabrication/FabricationCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes and issues a fabrication certificate after all phases pass, computing the aggregate compliance score."))
+
+  (action :structural-steel-fabrication/advance-fabrication-phase
+    (:target :structural-steel-fabrication/FabricationPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the fabrication phase state machine forward, checking prerequisites and unblocking downstream phases."))
+
+)
