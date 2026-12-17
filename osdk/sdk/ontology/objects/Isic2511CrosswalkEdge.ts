@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssemblyIntake } from './AssemblyIntake.js';
+import type { Isic2511ConceptNode } from './Isic2511ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FabricationCertificate {
+export namespace Isic2511CrosswalkEdge {
   export type PropertyKeys =
-    | 'certificateNumber'
-    | 'complianceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFinalized'
-    | 'issuanceTimestamp'
-    | 'totalWeldCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly intake: $SingleLinkAccessor<AssemblyIntake>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2511ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificateNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificateNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceScore'
+     *   display name: 'ConceptNodeId'
      */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,15 @@ export namespace FabricationCertificate {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace FabricationCertificate {
     /**
      *   property status: active
      *
-     *   display name: 'IsFinalized'
+     *   display name: 'MappingRelation'
      */
-    readonly isFinalized: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuanceTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuanceTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalWeldCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalWeldCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace FabricationCertificate {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FabricationCertificate, FabricationCertificate.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2511CrosswalkEdge, Isic2511CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FabricationCertificate.Props = keyof FabricationCertificate.Props,
-  > = $Osdk.Instance<FabricationCertificate, OPTIONS, K>;
+    K extends keyof Isic2511CrosswalkEdge.Props = keyof Isic2511CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2511CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FabricationCertificate.Props = keyof FabricationCertificate.Props,
+    K extends keyof Isic2511CrosswalkEdge.Props = keyof Isic2511CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FabricationCertificate extends $ObjectTypeDefinition {
+export interface Isic2511CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FabricationCertificate';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2511CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FabricationCertificate.ObjectSet;
-    props: FabricationCertificate.Props;
-    linksType: FabricationCertificate.Links;
-    strictProps: FabricationCertificate.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FabricationCertificate';
-    description: 'A final fabrication certificate issued upon successful completion of all fabrication stages, attesting to code compliance and quality.';
-    displayName: 'Fabrication Certificate';
+    objectSet: Isic2511CrosswalkEdge.ObjectSet;
+    props: Isic2511CrosswalkEdge.Props;
+    linksType: Isic2511CrosswalkEdge.Links;
+    strictProps: Isic2511CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2511CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2511 concepts to external registries.';
+    displayName: 'ISIC-2511 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface FabricationCertificate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intake: $ObjectMetadata.Link<AssemblyIntake, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic2511ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificateNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      certificateNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceScore'
+       *   display name: 'ConceptNodeId'
        */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface FabricationCertificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface FabricationCertificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFinalized'
+       *   display name: 'MappingRelation'
        */
-      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuanceTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      issuanceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalWeldCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalWeldCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface FabricationCertificate extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FabricationCertificate';
+    rid: 'ri.Isic2511CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FabricationCertificate = {
+export const Isic2511CrosswalkEdge = {
   type: 'object',
-  apiName: 'FabricationCertificate',
+  apiName: 'Isic2511CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FabricationCertificate',
+    rid: 'ri.Isic2511CrosswalkEdge',
   },
-} satisfies FabricationCertificate & { internalDoNotUseMetadata: { rid: string } } as FabricationCertificate;
+} satisfies Isic2511CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2511CrosswalkEdge;

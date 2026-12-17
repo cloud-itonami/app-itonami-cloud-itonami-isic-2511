@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AssemblyIntake } from './AssemblyIntake.js';
+import type { Isic2511SchemeEntry } from './Isic2511SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NdeScreeningResult {
+export namespace Isic2511Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectCount'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectionMethod'
-    | 'isPassed'
-    | 'maxDefectSeverity'
-    | 'screeningTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly intake: $SingleLinkAccessor<AssemblyIntake>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2511SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace NdeScreeningResult {
     /**
      *   property status: active
      *
-     *   display name: 'DefectCount'
-     */
-    readonly defectCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace NdeScreeningResult {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionMethod'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectionMethod: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPassed'
+     *   display name: 'ReceiptId'
      */
-    readonly isPassed: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MaxDefectSeverity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly maxDefectSeverity: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly screeningTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace NdeScreeningResult {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NdeScreeningResult, NdeScreeningResult.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2511Receipt, Isic2511Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NdeScreeningResult.Props = keyof NdeScreeningResult.Props,
-  > = $Osdk.Instance<NdeScreeningResult, OPTIONS, K>;
+    K extends keyof Isic2511Receipt.Props = keyof Isic2511Receipt.Props,
+  > = $Osdk.Instance<Isic2511Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NdeScreeningResult.Props = keyof NdeScreeningResult.Props,
+    K extends keyof Isic2511Receipt.Props = keyof Isic2511Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NdeScreeningResult extends $ObjectTypeDefinition {
+export interface Isic2511Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NdeScreeningResult';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2511Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NdeScreeningResult.ObjectSet;
-    props: NdeScreeningResult.Props;
-    linksType: NdeScreeningResult.Links;
-    strictProps: NdeScreeningResult.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'NdeScreeningResult';
-    description: 'A non-destructive examination screening outcome for a fabricated assembly, recording defect findings and pass/fail disposition.';
-    displayName: 'NDE Screening Result';
+    objectSet: Isic2511Receipt.ObjectSet;
+    props: Isic2511Receipt.Props;
+    linksType: Isic2511Receipt.Links;
+    strictProps: Isic2511Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2511Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2511.';
+    displayName: 'ISIC-2511 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface NdeScreeningResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intake: $ObjectMetadata.Link<AssemblyIntake, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2511SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface NdeScreeningResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DefectCount'
-       */
-      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface NdeScreeningResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionMethod'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectionMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPassed'
+       *   display name: 'ReceiptId'
        */
-      isPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxDefectSeverity'
+       *   display name: 'RepositoryAnchorId'
        */
-      maxDefectSeverity: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningTimestamp'
+       *   display name: 'RootCid'
        */
-      screeningTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface NdeScreeningResult extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.NdeScreeningResult';
+    rid: 'ri.Isic2511Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const NdeScreeningResult = {
+export const Isic2511Receipt = {
   type: 'object',
-  apiName: 'NdeScreeningResult',
+  apiName: 'Isic2511Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NdeScreeningResult',
+    rid: 'ri.Isic2511Receipt',
   },
-} satisfies NdeScreeningResult & { internalDoNotUseMetadata: { rid: string } } as NdeScreeningResult;
+} satisfies Isic2511Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2511Receipt;

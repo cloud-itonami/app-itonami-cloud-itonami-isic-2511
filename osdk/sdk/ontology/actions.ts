@@ -1,6 +1,3 @@
-export { advanceFabricationPhase } from './actions/advanceFabricationPhase.js';
-export { dispatchRobotAssembly } from './actions/dispatchRobotAssembly.js';
-export { issueFabricationCertificate } from './actions/issueFabricationCertificate.js';
-export { qualifyWeldProcedure } from './actions/qualifyWeldProcedure.js';
-export { registerAssemblyIntake } from './actions/registerAssemblyIntake.js';
-export { screenNdeResult } from './actions/screenNdeResult.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
